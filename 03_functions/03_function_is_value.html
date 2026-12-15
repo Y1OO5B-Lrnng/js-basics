@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>콜백 01 · 함수도 값이다</title>
+    <script>
+        function sayHello(name) {
+            return '안녕하세요, ' + name + '님';
+        }
+
+        const greet = sayHello;
+        console.log(greet('철수'));
+
+        function run(callback, value) {
+            console.log(callback(value));
+        }
+
+        run(sayHello, '영희');
+        run(function (n) { return n + '님 환영합니다'; }, '민수');
+
+        function doTwice(callback) {
+            callback(1);
+            callback(2);
+        }
+        doTwice(function (i) { console.log(i + '번째 실행'); });
+
+        console.log('typeof sayHello : ' + typeof sayHello);
+        console.log("typeof sayHello('지수') : " + typeof sayHello('지수'));
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

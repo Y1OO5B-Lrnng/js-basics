@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>실습 04 · 배열</title>
+    <script>
+        const cart = ['키보드', '마우스', '모니터'];
+        console.log('장바구니 : ' + cart);
+
+        console.log('첫 상품 :', cart[0]);    // 인덱스는 0 부터
+
+        cart[1] = '무선 마우스';
+        console.log('변경 후 : ' + cart);
+
+        console.log('개수 :', cart.length);
+
+        cart.push('USB 허브');
+        console.log('추가 후 개수 :', cart.length);
+
+        console.log('마지막 상품 :', cart[cart.length - 1]);
+
+        console.log('모니터 있음?', cart.includes('모니터'));
+
+        console.log('cart[10] :', cart[10]);
+
+        const mixed = [273, '문자열', true, [32, 103]];    // 배열 안의 배열 [32, 103] 은 요소 1개로 셈
+        console.log('섞인 배열', mixed, '/ 길이', mixed.length);
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

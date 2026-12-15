@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>콜백 08 · 이벤트 리스너 콜백</title>
+    <style>
+        body { font-family: 'Malgun Gothic', sans-serif; max-width: 560px; margin: 30px auto; }
+        section { border: 1px solid #ddd; border-radius: 6px; padding: 12px 16px; margin-bottom: 14px; }
+        h2 { font-size: 16px; margin: 0 0 8px; }
+        textarea { width: 100%; height: 60px; box-sizing: border-box; }
+        #chars.over { color: #d00; font-weight: bold; }
+        #todo-list li { margin: 4px 0; }
+        .del { margin-left: 6px; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <section>
+        <h2>① 클릭 카운터</h2>
+        <button id="count-btn">클릭</button>
+        <span id="count">클릭 0회</span>
+    </section>
+
+    <section>
+        <h2>② 글자 수 세기</h2>
+        <textarea id="memo" placeholder="메모를 입력하세요"></textarea>
+        <div id="chars">0 / 100자</div>
+    </section>
+
+    <section>
+        <h2>③ ④ ⑤ 할 일 목록</h2>
+        <form id="todo-form">
+            <input type="text" id="todo-input" placeholder="할 일 입력">
+            <button type="submit">추가</button>
+        </form>
+        <ul id="todo-list"></ul>
+        <p id="todo-count">남은 할 일 : 0개</p>
+    </section>
+
+    <section>
+        <h2>⑥ 한 번만 실행</h2>
+        <button id="once-btn">한 번만</button>
+        <span id="once-msg"></span>
+    </section>
+
+    <script>
+        // 💬 DOM 요소를 다루므로 <script> 를 body 맨 아래에 둔다 (요소가 만들어진 뒤에 실행)
+
+        let count = 0;
+        document.getElementById('count-btn').addEventListener('click', function () {
+            count++;
+            document.getElementById('count').textContent = '클릭 ' + count + '회';
+        });
+
+        document.getElementById('memo').addEventListener('input', function (e) {
+            const len = e.target.value.length;
+            const chars = document.getElementById('chars');
+            chars.textContent = len + ' / 100자';
+            chars.classList.toggle('over', len > 100);
+        });
+
+        const todoList = document.getElementById('todo-list');
+        function updateCount() {
+            const n = todoList.querySelectorAll('li').length;
+            document.getElementById('todo-count').textContent = '남은 할 일 : ' + n + '개';
+        }
+
+        const todoInput = document.getElementById('todo-input');
+        document.getElementById('todo-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const text = todoInput.value.trim();
+            if (text === '') return;
+            const li = document.createElement('li');
+            li.innerHTML = '<span></span> <button class="del">삭제</button>';
+            li.querySelector('span').textContent = text;
+            todoList.appendChild(li);
+            todoInput.value = '';
+            updateCount();
+        });
+
+        todoList.addEventListener('click', function (e) {
+            if (e.target.classList.contains('del')) {
+                e.target.closest('li').remove();
+                updateCount();
+            }
+        });
+
+        function handleOnce() {
+            document.getElementById('once-msg').textContent = '첫 클릭만 기록됩니다 ✔';
+            console.log('첫 클릭');
+        }
+        document.getElementById('once-btn').addEventListener('click', handleOnce, { once: true });
+    </script>
+</body>
+</html>

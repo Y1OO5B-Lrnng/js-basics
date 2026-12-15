@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>실습 08 · 객체</title>
+    <script>
+        const product = {
+            제품명: '7D 건조 망고',
+            유형: '당절임',
+            원산지: '필리핀',
+            가격: 4500,
+            재고: 10
+        };
+
+        console.log('제품명 :', product.제품명);
+        console.log('원산지 :', product['원산지']);
+
+        const odd = { 'with space': 273 };
+        console.log('공백 키 :', odd['with space']);    // odd.with space 처럼은 쓸 수 없음
+
+        product.재고 = 7;
+        product.할인 = true;
+        console.log('재고 :', product.재고);
+        console.log('할인 :', product.할인);
+
+        const person = {
+            name: 'Y1OO5B',
+            eat: function (food) {
+                return this.name + '가 ' + food + '을/를 먹습니다.';
+            }
+        };
+        console.log(person.eat('밥'));
+
+        for (let key in product) {
+            console.log(key + ' : ' + product[key]);    // 변수 key 로 읽을 땐 product[key] (product.key 는 'key' 라는 속성을 찾음)
+        }
+
+        const products = [{ name: '키보드', stock: 5 }, { name: '마우스', stock: 12 }, { name: '모니터', stock: 0 }];
+        let totalStock = 0;
+        for (let i = 0; i < products.length; i++) {
+            totalStock += products[i].stock;
+        }
+        console.log('총 재고 :', totalStock);
+        console.table(products);
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

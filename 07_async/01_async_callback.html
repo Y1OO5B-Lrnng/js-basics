@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>콜백 09 · 비동기 콜백과 콜백 지옥</title>
+    <script>
+        const users = { 1: { name: '김철수', grade: 'VIP' }, 2: { name: '이영희', grade: 'GOLD' } };
+        let orderSeq = 100;
+
+        // ── 제공 함수 : 재고 확인 (에러 우선 콜백 예시) ───────────────────────────────
+        function checkStock(item, callback) {
+            setTimeout(() => {
+                if (item === '품절상품') {
+                    callback(new Error('재고 없음 : ' + item));         // 실패 : 첫 번째 인자에 Error
+                    return;
+                }
+                console.log('1) 재고 확인 : ' + item);
+                callback(null, { item: item, orderId: 'A-' + (++orderSeq) });   // 성공 : 첫 번째 인자 null
+            }, 300);
+        }
+
+        function part1() {
+            console.log('--- part1 실행 순서 ---');
+            console.log('A');
+            setTimeout(() => console.log('B'), 0);   // 0ms 라도 대기열에 들어가서 지금 돌고 있는 코드(C 까지)가 끝난 뒤 실행됨
+            console.log('C');
+        }
+
+        function getUser(id, callback) {
+            setTimeout(() => {
+                if (users[id]) {
+                    callback(null, users[id]);
+                } else {
+                    callback(new Error('없는 회원입니다 (id: ' + id + ')'));
+                }
+            }, 300);
+        }
+
+        function part2() {
+            console.log('--- part2 에러 우선 콜백 ---');
+            const printUser = (err, user) => {
+                if (err) {
+                    console.log('오류 : ' + err.message);
+                    return;
+                }
+                console.log('회원 : ' + user.name + ' (' + user.grade + ')');
+            };
+            getUser(1, printUser);
+            getUser(99, printUser);
+        }
+
+        function pay(order, callback) {
+            setTimeout(() => {
+                console.log('2) 결제 완료 : ' + order.orderId);
+                callback(null, { ...order, paid: true });
+            }, 300);
+        }
+        function ship(order, callback) {
+            setTimeout(() => {
+                console.log('3) 배송 시작 : ' + order.orderId);
+                callback(null, { ...order, shipped: true });
+            }, 300);
+        }
+
+        function part3() {
+            console.log('--- part3 콜백 지옥 ---');
+            checkStock('키보드', (err, order) => {
+                if (err) { console.log('주문 실패 : ' + err.message); return; }
+                pay(order, (err, paid) => {
+                    if (err) { console.log('주문 실패 : ' + err.message); return; }
+                    ship(paid, (err, shipped) => {
+                        if (err) { console.log('주문 실패 : ' + err.message); return; }
+                        console.log('주문 처리 끝 (콜백 중첩)');
+                    });
+                });
+            });
+        }
+
+        function promisify(fn) {
+            return (arg) => new Promise((resolve, reject) => fn(arg, (err, data) => err ? reject(err) : resolve(data)));
+        }
+        const checkStockP = promisify(checkStock);
+        const payP = promisify(pay);
+        const shipP = promisify(ship);
+
+        async function orderFlow(item) {
+            try {
+                const order = await checkStockP(item);
+                const paid = await payP(order);
+                await shipP(paid);
+                console.log('주문 처리 끝 (async/await)');
+            } catch (err) {
+                console.log('주문 실패 : ' + err.message);
+            }
+        }
+
+        async function part4() {
+            console.log('--- part4 Promise + async/await ---');
+            await orderFlow('마우스');
+            await orderFlow('품절상품');
+        }
+
+        // ── [실행] 수정하지 않음 : part 별 시작 시간을 나누어 출력 순서를 고정 ──────────────
+        part1();
+        setTimeout(part2, 100);
+        setTimeout(part3, 600);
+        setTimeout(part4, 1800);
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요. 약 3초 동안 순서대로 출력됩니다.</p>
+</body>
+</html>

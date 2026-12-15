@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>콜백 06 · sort · find · some · every 상품 목록</title>
+    <script>
+        const products = [
+            { name: '무선 마우스',   price: 29000, rating: 4.5, stock: 12 },
+            { name: '기계식 키보드', price: 89000, rating: 4.8, stock: 5 },
+            { name: 'USB 허브',      price: 19000, rating: 4.2, stock: 0 },
+            { name: '모니터 받침대', price: 35000, rating: 4.5, stock: 7 },
+            { name: '노트북 거치대', price: 42000, rating: 4.7, stock: 3 },
+            { name: '웹캠',          price: 65000, rating: 3.9, stock: 9 }
+        ];
+
+        const names = list => list.map(p => p.name).join(' > ');
+
+        const byPrice = [...products].sort((a, b) => a.price - b.price);
+        console.log('가격순 : ' + names(byPrice));
+
+        const byRating = [...products].sort((a, b) => b.rating - a.rating || a.price - b.price);
+        console.log('평점순 : ' + names(byRating));
+
+        const byName = [...products].sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+        console.log('이름순 : ' + names(byName));
+
+        const pick = products.find(p => p.price <= 50000 && p.rating >= 4.5);
+        console.log('추천 상품 : ' + pick.name + ' (' + pick.price.toLocaleString('ko-KR') + '원 · ★' + pick.rating + ')');
+        const camIndex = products.findIndex(p => p.name === '웹캠');
+        console.log('웹캠 위치 : ' + camIndex);
+
+        console.log('품절 상품 있음? ' + products.some(p => p.stock === 0));
+        console.log('모두 평점 4.0 이상? ' + products.every(p => p.rating >= 4.0));
+
+        console.log('원본 첫 상품 : ' + products[0].name);
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>실습 05 · 반복문</title>
+    <script>
+        let sum = 0;
+        for (let i = 1; i <= 100; i++) {
+            sum += i;
+        }
+        console.log('1~100 합 :', sum);
+
+        let evenSum = 0;
+        for (let i = 1; i <= 100; i++) {
+            if (i % 2 === 0) {
+                evenSum += i;
+            }
+        }
+        console.log('짝수 합 :', evenSum);
+
+        const cart = ['키보드', '마우스', '모니터'];
+        for (let i = 0; i < cart.length; i++) {
+            console.log(i + '번째 상품 : ' + cart[i]);
+        }
+
+        let n = 1;
+        while (n <= 9) {
+            console.log('2 x ' + n + ' = ' + 2 * n);
+            n++;
+        }
+
+        for (let line = 1; line <= 4; line++) {
+            let stars = '';
+            for (let j = 0; j < line; j++) {
+                stars += '*';
+            }
+            console.log(stars);
+        }
+
+        const numbers = [7, 10, 3, 9, 12];
+        for (let i = 0; i < numbers.length; i++) {
+            if (numbers[i] % 3 === 0) {
+                console.log('처음 나오는 3의 배수 :', numbers[i]);
+                break;
+            }
+        }
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

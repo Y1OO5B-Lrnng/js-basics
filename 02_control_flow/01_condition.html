@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>실습 03 · 조건문</title>
+    <script>
+        const hours = new Date().getHours();
+        if (hours < 12) {
+            console.log(hours + '시 → 오전입니다.');
+        } else {
+            console.log(hours + '시 → 오후입니다.');
+        }
+
+        const score = 85;
+        let grade;
+        if (score >= 90) {
+            grade = 'A';
+        } else if (score >= 80) {
+            grade = 'B';
+        } else if (score >= 70) {
+            grade = 'C';
+        } else {
+            grade = 'F';
+        }
+        console.log(score + '점 → ' + grade);
+        // 순서를 거꾸로(70 이상부터) 쓰면 85점도 처음 참인 '70 이상'에 걸려 C 가 됨
+
+        const month = new Date().getMonth() + 1;
+        let season;
+        if (3 <= month && month <= 5) {    // 3 <= month <= 5 로 쓰면 안 됨
+            season = '봄';
+        } else if (6 <= month && month <= 8) {
+            season = '여름';
+        } else if (9 <= month && month <= 11) {
+            season = '가을';
+        } else {
+            season = '겨울';
+        }
+        console.log(month + '월 → ' + season);
+
+        const number = 7;
+        if (number % 2 === 0) {
+            console.log(number + ' 은 짝수');
+        } else {
+            console.log(number + ' 은 홀수');
+        }
+
+        const day = new Date().getDay();
+        if (day === 0 || day === 6) {
+            console.log('오늘은 주말');
+        } else {
+            console.log('오늘은 평일');
+        }
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요. score · number 값을 바꿔 다시 실행해 보세요.</p>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>콜백 10 · 종합 프로젝트 미니 쇼핑몰</title>
+    <style>
+        body { font-family: 'Malgun Gothic', sans-serif; max-width: 760px; margin: 30px auto; color: #222; }
+        .toolbar { display: flex; gap: 8px; margin-bottom: 12px; }
+        .toolbar input { flex: 1; padding: 6px 10px; }
+        #summary { color: #555; font-size: 14px; }
+        #cart { background: #f3f7f1; border: 1px solid #cfe3c8; padding: 8px 12px; border-radius: 6px; font-weight: bold; }
+        #list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        #list li { border: 1px solid #ddd; border-radius: 6px; padding: 10px 12px; }
+        #list .name { font-weight: bold; }
+        #list .meta { font-size: 13px; color: #666; margin: 4px 0 8px; }
+        #list .empty { grid-column: 1 / -1; text-align: center; color: #999; border: none; }
+    </style>
+</head>
+<body>
+    <h1>미니 쇼핑몰</h1>
+    <div class="toolbar">
+        <input type="search" id="search" placeholder="상품명 검색">
+        <select id="category">
+            <option value="all">전체</option>
+            <option value="주변기기">주변기기</option>
+            <option value="모니터">모니터</option>
+            <option value="저장장치">저장장치</option>
+        </select>
+        <select id="sort">
+            <option value="default">기본 순</option>
+            <option value="price-asc">가격 낮은 순</option>
+            <option value="price-desc">가격 높은 순</option>
+            <option value="rating">평점 높은 순</option>
+        </select>
+    </div>
+    <p id="summary"></p>
+    <ul id="list"></ul>
+    <p id="cart">장바구니 0개 · 합계 0원</p>
+
+    <script>
+        const products = [
+            { id: 1, name: '기계식 키보드',   category: '주변기기', price: 89000,  rating: 4.8 },
+            { id: 2, name: '무선 키보드',     category: '주변기기', price: 45000,  rating: 4.3 },
+            { id: 3, name: '무선 마우스',     category: '주변기기', price: 29000,  rating: 4.5 },
+            { id: 4, name: '27인치 모니터',   category: '모니터',   price: 259000, rating: 4.6 },
+            { id: 5, name: '24인치 모니터',   category: '모니터',   price: 179000, rating: 4.2 },
+            { id: 6, name: '외장 SSD 1TB',    category: '저장장치', price: 129000, rating: 4.7 },
+            { id: 7, name: 'USB 메모리 64GB', category: '저장장치', price: 15000,  rating: 4.1 },
+            { id: 8, name: '모니터 받침대',   category: '주변기기', price: 35000,  rating: 4.4 }
+        ];
+        const cart = [];
+        const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
+        const $ = id => document.getElementById(id);
+
+        function debounce(fn, delay) {
+            let timer;
+            return function (...args) {
+                clearTimeout(timer);
+                timer = setTimeout(() => fn(...args), delay);
+            };
+        }
+
+        const SORTERS = {
+            'price-asc':  (a, b) => a.price - b.price,
+            'price-desc': (a, b) => b.price - a.price,
+            'rating':     (a, b) => b.rating - a.rating || a.price - b.price
+        };
+
+        function getVisibleProducts() {
+            const keyword = $('search').value.trim().toLowerCase();
+            const category = $('category').value;
+            const sorter = SORTERS[$('sort').value];
+            let list = products
+                .filter(p => p.name.toLowerCase().includes(keyword))
+                .filter(p => category === 'all' || p.category === category);
+            if (sorter) list = [...list].sort(sorter);
+            return list;
+        }
+
+        function render() {
+            const list = getVisibleProducts();
+            if (list.length === 0) {
+                $('list').innerHTML = '<li class="empty">조건에 맞는 상품이 없습니다</li>';
+                $('summary').textContent = '검색 결과 0개';
+            } else {
+                $('list').innerHTML = list.map(p => `<li>
+                    <div class="name">${p.name}</div>
+                    <div class="meta">${p.category} · ${won(p.price)} · ★${p.rating}</div>
+                    <button class="add-btn" data-id="${p.id}">담기</button>
+                </li>`).join('');
+                const avg = list.reduce((sum, p) => sum + p.price, 0) / list.length;
+                $('summary').textContent = '검색 결과 ' + list.length + '개 · 평균 가격 ' + won(avg);
+            }
+            console.log('render 실행');
+        }
+
+        $('search').addEventListener('input', debounce(render, 300));
+        $('category').addEventListener('change', render);
+        $('sort').addEventListener('change', render);
+
+        $('list').addEventListener('click', e => {
+            if (!e.target.classList.contains('add-btn')) return;
+            const product = products.find(p => p.id === Number(e.target.dataset.id));
+            cart.push(product);
+            const total = cart.reduce((sum, p) => sum + p.price, 0);
+            $('cart').textContent = '장바구니 ' + cart.length + '개 · 합계 ' + won(total);
+        });
+
+        render();
+    </script>
+</body>
+</html>

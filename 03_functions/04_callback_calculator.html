@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>콜백 02 · 콜백 계산기</title>
+    <script>
+        function calc(a, b, operation) {
+            return operation(a, b);
+        }
+
+        function add(a, b) {
+            return a + b;
+        }
+        const sub = function (a, b) {
+            return a - b;
+        };
+        const mul = (a, b) => a * b;
+        const div = (a, b) => (b === 0 ? '0으로 나눌 수 없음' : a / b);
+
+        const ops = { '+': add, '-': sub, '*': mul, '/': div };
+
+        function printCalc(a, symbol, b) {
+            const result = calc(a, b, ops[symbol]);
+            const shown = (typeof result === 'number' && !Number.isInteger(result))
+                ? Math.round(result * 100) / 100
+                : result;
+            console.log(a + ' ' + symbol + ' ' + b + ' = ' + shown);
+        }
+        printCalc(10, '+', 3);
+        printCalc(10, '-', 3);
+        printCalc(10, '*', 3);
+        printCalc(10, '/', 3);
+        printCalc(10, '/', 0);
+
+        console.log('2 ** 10 = ' + calc(2, 10, (a, b) => a ** b));
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

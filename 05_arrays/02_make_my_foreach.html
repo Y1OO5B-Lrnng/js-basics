@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>콜백 03 · forEach · map · filter 직접 만들기</title>
+    <script>
+        const fruits = ['사과', '바나나', '체리'];
+        const nums = [1, 2, 3, 4, 5];
+
+        function myForEach(arr, callback) {
+            for (let i = 0; i < arr.length; i++) {
+                callback(arr[i], i, arr);
+            }
+        }
+
+        function myMap(arr, callback) {
+            const result = [];
+            for (let i = 0; i < arr.length; i++) {
+                result.push(callback(arr[i], i, arr));
+            }
+            return result;
+        }
+
+        function myFilter(arr, callback) {
+            const result = [];
+            for (let i = 0; i < arr.length; i++) {
+                if (callback(arr[i], i, arr)) {
+                    result.push(arr[i]);
+                }
+            }
+            return result;
+        }
+
+        myForEach(fruits, (fruit, index) => {
+            console.log((index + 1) + '번째 과일 : ' + fruit);
+        });
+
+        const doubled = myMap(nums, n => n * 2);
+        const evens   = myFilter(nums, n => n % 2 === 0);
+        console.log('myMap : ' + JSON.stringify(doubled));
+        console.log('myFilter : ' + JSON.stringify(evens));
+        console.log('내장 map 과 같은가? ' + (JSON.stringify(doubled) === JSON.stringify(nums.map(n => n * 2))));
+        console.log('내장 filter 와 같은가? ' + (JSON.stringify(evens) === JSON.stringify(nums.filter(n => n % 2 === 0))));
+        console.log('원본 nums : ' + JSON.stringify(nums));
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

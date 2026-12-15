@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>콜백 05 · reduce 카페 매출 집계</title>
+    <script>
+        const orders = [
+            { product: '아메리카노', category: '커피',   price: 4500, qty: 3 },
+            { product: '카페라떼',   category: '커피',   price: 5000, qty: 2 },
+            { product: '치즈케이크', category: '디저트', price: 6500, qty: 1 },
+            { product: '아메리카노', category: '커피',   price: 4500, qty: 2 },
+            { product: '마카롱',     category: '디저트', price: 2500, qty: 4 },
+            { product: '레몬에이드', category: '음료',   price: 5500, qty: 1 }
+        ];
+
+        function won(n) {
+            return n.toLocaleString('ko-KR') + '원';
+        }
+
+        const total = orders.reduce((sum, o) => sum + o.price * o.qty, 0);
+        console.log('총 매출 : ' + won(total));
+
+        const totalQty = orders.reduce((sum, o) => sum + o.qty, 0);
+        console.log('총 판매 수량 : ' + totalQty + '개');
+
+        const biggest = orders.reduce((max, o) => (o.price * o.qty > max.price * max.qty ? o : max));
+        console.log('가장 큰 주문 : ' + biggest.product + ' ' + won(biggest.price * biggest.qty));
+
+        const byCategory = orders.reduce((acc, o) => {
+            acc[o.category] = (acc[o.category] || 0) + o.price * o.qty;
+            return acc;
+        }, {});
+        console.log('카테고리별 매출 : ' + Object.entries(byCategory).map(([cat, sum]) => cat + ' ' + won(sum)).join(' / '));
+
+        const countByProduct = orders.reduce((acc, o) => {
+            acc[o.product] = (acc[o.product] || 0) + 1;
+            return acc;
+        }, {});
+        console.log('주문 횟수 : ' + JSON.stringify(countByProduct));
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

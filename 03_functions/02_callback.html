@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>실습 07 · 콜백 함수</title>
+    <script>
+        function repeat(n, callback) {
+            for (let i = 0; i < n; i++) {
+                callback(i);
+            }
+        }
+
+        function sayHello(i) {
+            console.log((i + 1) + '번째 안녕');
+        }
+        repeat(3, sayHello);
+        // 괄호를 붙이면 sayHello 를 지금 한 번 실행한 결과(undefined)가 넘어가서, repeat 안의 callback(i) 가 TypeError 남
+
+        const prices = [59000, 29000, 219000];
+        repeat(prices.length, function (i) {
+            console.log('상품 ' + i + ' 가격 :', prices[i]);
+        });
+
+        prices.forEach(function (price, index) {
+            console.log('forEach', index, price);
+        });
+
+        const expensive = prices.filter(function (price) {
+            return price >= 50000;
+        });
+        console.log('5만원 이상 : ' + expensive);
+
+        const withTax = prices.map(function (price) {
+            return Math.round(price * 1.1);
+        });
+        console.log('부가세 포함 : ' + withTax);
+
+        setTimeout(function () {
+            console.log('1초 뒤 실행');
+        }, 1000);
+        console.log('setTimeout 다음 줄이 먼저 실행된다');
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>
