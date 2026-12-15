@@ -25,8 +25,6 @@
 
 ### 아직 실습이 없는 이론
 
-노션 「🌐 자바스크립트」에는 있지만 받은 실습에는 아직 없는 단원. 자료가 오면 맞는 개념 폴더에 더한다.
-
 - Map 과 Set, Prototype, Scope, Closure (closure 는 [projects](projects/README.md) 의 debounce 에서 처음 씀)
 - ES6+: Enhanced Object Literal, 구조 분해(Destructuring), Import & Export, `??`, 기본값 매개변수, `?.`
 
@@ -60,3 +58,8 @@
 - **`NaN` 과 `null`**
     - `NaN` 은 숫자 계산이 실패한 결과이고 자료형은 number 다. `null` 은 값이 일부러 없다는 뜻이다.
     - SQL 의 NULL 은 `null` 에 가깝고, pandas 는 결측값을 NaN 으로 표시한다.
+ 
+## 공부하며 드는 생각
+
+- js 강의를 들으며 프론트 로직에서 연산 처리가 필요한 상황의 예시를 들었다.(ex. 물류 통계 계산, 사용자가 웹 상에서 빠르게 처리해야하는 계산)
+- 단순히 개발에 있어서 백과 프론트를 잘 연결하는 것이 중요하다고 생각했는데 GUI에서만 가볍게 사용되는 기능은 프론트 상에서 처리가 가능하게 끔 하는 것도 잊지 말아야겠다는 생각이 든다.
