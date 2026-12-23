@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>객체 08 · 생성자 함수와 class</title>
+    <script>
+        const won = n => n.toLocaleString('ko-KR') + '원';
+
+        function Product(name, price) {
+            this.name = name;
+            this.price = price;
+        }
+        Product.prototype.label = function () { return this.name + ' ' + won(this.price); };   // 모든 인스턴스가 함수 하나를 같이 씀
+        const p = new Product('마우스', 29000);
+        console.log(p.label());
+        console.log('p 자신의 속성 : ' + Object.keys(p));
+
+        class Member {
+            constructor(name, email, point = 0) {
+                this.name = name;
+                this.email = email;       // 아래 set email 을 거쳐서 처음 값도 검사됨
+                this.point = point;
+            }
+            addPoint(n) {
+                this.point += n;
+                return this;
+            }
+            get grade() {
+                if (this.point >= 1000) return 'GOLD';
+                if (this.point >= 500) return 'SILVER';
+                return 'BASIC';
+            }
+            set email(value) {
+                if (!value.includes('@')) {
+                    console.log('잘못된 이메일 : ' + value);
+                    return;
+                }
+                this._email = value;      // this.email = value 로 쓰면 setter 가 자기를 계속 불러서 멈추지 않음
+            }
+            get email() { return this._email; }
+            static compare(a, b) { return b.point - a.point; }   // 인스턴스 없이 Member.compare 로 씀
+        }
+
+        const m1 = new Member('김민준', 'minjun@test.com');
+        m1.addPoint(300).addPoint(400);
+        console.log(m1.name + ' : ' + m1.point + '점 · ' + m1.grade);
+
+        m1.email = 'wrong-email';
+        console.log('이메일 유지 : ' + m1.email);
+
+        const m2 = new Member('이서연', 'seoyeon@test.com', 1200);
+        const m3 = new Member('박도윤', 'doyun@test.com', 100);
+        console.log('포인트 순위 : ' + [m1, m2, m3].sort(Member.compare).map(m => m.name + '(' + m.grade + ')').join(' > '));
+
+        console.log('m1 instanceof Member : ' + (m1 instanceof Member) + ' / typeof Member : ' + typeof Member);
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

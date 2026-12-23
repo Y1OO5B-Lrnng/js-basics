@@ -12,7 +12,8 @@
         console.log(greet('철수'));
 
         function run(callback, value) {
-            console.log(callback(value));
+            const result = callback(value);
+            console.log(result);
         }
 
         run(sayHello, '영희');
@@ -22,7 +23,9 @@
             callback(1);
             callback(2);
         }
-        doTwice(function (i) { console.log(i + '번째 실행'); });
+        doTwice((i) => {
+            console.log(i + '번째 실행');
+        });
 
         console.log('typeof sayHello : ' + typeof sayHello);
         console.log("typeof sayHello('지수') : " + typeof sayHello('지수'));

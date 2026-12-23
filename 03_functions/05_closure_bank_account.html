@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>클로저 01 · 은행 계좌</title>
+    <script>
+        function createBankAccount(initialBalance) {
+            let balance = initialBalance;      // 밖에서는 못 보고 아래 메서드 셋만 볼 수 있음
+
+            return {
+                deposit(amount) {
+                    balance += amount;         // this.balance 가 아니라 바깥 함수의 변수 balance
+                    return balance;
+                },
+                withdraw(amount) {
+                    if (amount > balance) {
+                        console.log('잔액 부족');
+                        return balance;
+                    }
+                    balance -= amount;
+                    return balance;
+                },
+                getBalance() { return balance; }
+            };
+        }
+
+        const account = createBankAccount(10000);   // 함수는 여기서 끝났지만 balance 는 메서드가 붙잡고 있어서 안 사라짐
+        account.deposit(5000);
+        console.log(account.getBalance());
+        console.log(account.withdraw(3000));
+        console.log(account.withdraw(50000));
+
+        // 부를 때마다 balance 가 새로 생겨서 계좌끼리 섞이지 않음
+        const account2 = createBankAccount(500);
+        console.log('account2 : ' + account2.getBalance() + ' / account : ' + account.getBalance());
+
+        // 밖에서 직접 바꾸기 : 객체에 balance 속성이 새로 생길 뿐 진짜 잔액은 그대로
+        console.log('account.balance : ' + account.balance);
+        account.balance = 999999;
+        console.log('직접 바꾼 뒤 잔액 : ' + account.getBalance());
+
+        // 💡 객체 02 의 account 는 balance 가 속성이라 밖에서 바꿀 수 있었음. 막는 방법이 클로저와 class 의 #private(객체 09)
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

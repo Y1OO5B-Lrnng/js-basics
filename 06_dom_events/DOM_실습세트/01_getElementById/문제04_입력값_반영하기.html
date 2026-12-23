@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>01-4 입력값 반영하기</title>
+  </head>
+  <body>
+    <input id="userInput" type="text" placeholder="입력하세요" />
+    <button id="submitBtn">적용</button>
+    <h2 id="output">여기에 결과가 나옵니다</h2>
+
+    <script>
+      const userInput = document.getElementById('userInput');
+      const submitBtn = document.getElementById('submitBtn');
+      const output = document.getElementById('output');
+      submitBtn.addEventListener('click', () => {
+        output.textContent = userInput.value;   // 입력창 글자는 value 로 읽음. 누를 때마다 읽어야 하니 콜백 안에서 꺼냄
+      });
+    </script>
+  </body>
+</html>

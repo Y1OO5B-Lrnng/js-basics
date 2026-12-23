@@ -1,6 +1,6 @@
 # 03_functions
 
-> 함수 선언과 표현식, 호이스팅, 화살표 함수, 일급 함수, 콜백, 고차 함수 · 노션 함수(Function), ES6+ Arrow Function
+> 함수 선언과 표현식, 호이스팅, 화살표 함수, 일급 함수, 콜백, 고차 함수, 클로저 · 노션 함수(Function), Closure, ES6+ Arrow Function
 
 ## 레슨
 
@@ -10,6 +10,8 @@
 | [02_callback.html](02_callback.html) | 기본 07 `실습/07_callback.html` | 콜백 `repeat(n, callback)`, `forEach` · `filter` · `map` 맛보기, `setTimeout` 맛보기 |
 | [03_function_is_value.html](03_function_is_value.html) | 콜백 01 `JS_콜백함수_실습/01_function_is_value.html` | 함수 이름과 호출의 차이, 함수를 변수에 담기, `typeof` 가 `function` |
 | [04_callback_calculator.html](04_callback_calculator.html) | 콜백 02 `JS_콜백함수_실습/02_callback_calculator.html` | 고차 함수, 선언문 · 표현식 · 화살표 세 가지 콜백, 객체에 함수 담기 |
+| [05_closure_bank_account.html](05_closure_bank_account.html) | 12/17 수업 코드 | closure 로 잔액 숨기기, 부를 때마다 따로 생기는 변수 |
+| [06_closure_click_counter.html](06_closure_click_counter.html) | 12/17 수업 코드 | 버튼마다 따로 세는 `clickCount`, 이벤트 콜백과 closure |
 
 ## 이론 목차
 
@@ -19,7 +21,8 @@
 4. 콜백: 다른 함수에 넘겨서 그쪽이 부르게 하는 함수. 넘길 때 괄호를 붙이지 않는다 (02_callback, 03_function_is_value)
 5. 화살표 함수: `(a, b) => a * b` (04_callback_calculator) · [화살표 함수 기본](https://ko.javascript.info/arrow-functions-basics)
 6. 고차 함수: `calc(a, b, operation)` 처럼 함수를 받는 함수. 동작을 바꿀 때 `calc` 는 그대로 두고 콜백만 바꾼다 (04_callback_calculator)
-7. 이어지는 곳: 배열 메서드 콜백은 [05_arrays](../05_arrays/README.md), 이벤트 콜백은 [06_dom_events](../06_dom_events/README.md), 타이머 콜백은 [07_async](../07_async/README.md)
+7. 클로저(closure): 함수와, 그 함수가 만들어질 때 둘러싸고 있던 변수들의 묶음. 바깥 함수가 끝나도 안쪽 함수가 쓰는 변수는 남는다 (05_closure_bank_account, 06_closure_click_counter) · [변수의 유효범위와 클로저](https://ko.javascript.info/closure)
+8. 이어지는 곳: 배열 메서드 콜백은 [05_arrays](../05_arrays/README.md), 이벤트 콜백은 [06_dom_events](../06_dom_events/README.md), 타이머 콜백은 [07_async](../07_async/README.md)
 
 ## 생각해 본 것
 

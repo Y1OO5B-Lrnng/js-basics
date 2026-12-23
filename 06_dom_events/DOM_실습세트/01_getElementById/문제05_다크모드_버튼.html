@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>01-5 다크모드 버튼</title>
+  </head>
+  <body>
+    <div id="container" style="padding: 20px; background: white; color: black;">
+      <p>다크모드를 토글해보세요!</p>
+      <button id="darkModeBtn">다크모드</button>
+    </div>
+
+    <script>
+      const container = document.getElementById('container');
+      const btn = document.getElementById('darkModeBtn');
+      let isDark = false;                       // 지금 상태를 기억하는 변수
+      btn.addEventListener('click', () => {
+        isDark = !isDark;
+        container.style.backgroundColor = isDark ? 'black' : 'white';
+        container.style.color = isDark ? 'white' : 'black';
+      });
+    </script>
+  </body>
+</html>

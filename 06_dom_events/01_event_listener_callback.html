@@ -46,9 +46,12 @@
         // 💬 DOM 요소를 다루므로 <script> 를 body 맨 아래에 둔다 (요소가 만들어진 뒤에 실행)
 
         let count = 0;
-        document.getElementById('count-btn').addEventListener('click', function () {
+        const countBtn = document.getElementById('count-btn');
+        const countText = document.getElementById('count');
+
+        countBtn.addEventListener('click', () => {
             count++;
-            document.getElementById('count').textContent = '클릭 ' + count + '회';
+            countText.textContent = '클릭 ' + count + '회';
         });
 
         document.getElementById('memo').addEventListener('input', function (e) {
@@ -64,8 +67,9 @@
             document.getElementById('todo-count').textContent = '남은 할 일 : ' + n + '개';
         }
 
+        const todoForm = document.getElementById('todo-form');
         const todoInput = document.getElementById('todo-input');
-        document.getElementById('todo-form').addEventListener('submit', function (e) {
+        todoForm.addEventListener('submit', e => {
             e.preventDefault();
             const text = todoInput.value.trim();
             if (text === '') return;
@@ -74,10 +78,11 @@
             li.querySelector('span').textContent = text;
             todoList.appendChild(li);
             todoInput.value = '';
+            todoInput.focus();
             updateCount();
         });
 
-        todoList.addEventListener('click', function (e) {
+        todoList.addEventListener('click', e => {
             if (e.target.classList.contains('del')) {
                 e.target.closest('li').remove();
                 updateCount();

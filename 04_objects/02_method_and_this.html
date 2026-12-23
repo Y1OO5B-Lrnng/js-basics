@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>객체 02 · 메서드와 this — 은행 계좌</title>
+    <script>
+        const won = n => n.toLocaleString('ko-KR') + '원';
+
+        const account = {
+            owner: '김민준',
+            balance: 10000,
+            history: [],
+            deposit(amount) {
+                if (amount <= 0) {
+                    console.log('입금 실패 : 0원 이하');
+                    return this;          // 여기서 끝내지 않으면 실패한 금액도 잔액에 더해짐
+                }
+                this.balance += amount;
+                this.history.push('+' + amount);
+                return this;              // 자기 자신을 돌려줘서 뒤에 메서드를 이어 부를 수 있음
+            },
+            withdraw(amount) {
+                if (amount > this.balance) {
+                    console.log('출금 실패 : 잔액 부족 (잔액 ' + won(this.balance) + ')');
+                    return this;
+                }
+                this.balance -= amount;
+                this.history.push('-' + amount);
+                return this;
+            },
+            info() { return this.owner + '님 잔액 ' + won(this.balance); }
+        };
+
+        account.deposit(5000).withdraw(3000).withdraw(50000).deposit(-100);
+
+        console.log(account.info());
+        console.log('거래 내역 : ' + account.history.join(', '));
+
+        const wrong = { owner: '이서연', hello: () => '안녕하세요, ' + this.owner + '님' };   // 화살표 함수는 자기 this 가 없어서 바깥(window)의 this 를 씀
+        const right = { owner: '이서연', hello() { return '안녕하세요, ' + this.owner + '님'; } };
+        console.log(wrong.hello());
+        console.log(right.hello());
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

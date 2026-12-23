@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>객체 04 · 참조와 복사</title>
+    <script>
+        const user = { name: '김민준', address: { city: '서울' } };
+
+        let a = 10;
+        let b = a;
+        b = 20;
+        console.log('a = ' + a + ', b = ' + b);
+
+        const p1 = { name: '마우스', price: 29000 };
+        const p2 = p1;             // 객체가 아니라 참조(주소)가 복사돼서 둘이 같은 객체를 가리킴
+        p2.price = 0;
+        console.log('p1.price = ' + p1.price);
+        console.log('p1 === p2 : ' + (p1 === p2));
+
+        console.log('{x:1} === {x:1} : ' + ({ x: 1 } === { x: 1 }));   // 내용이 같아도 따로 만든 객체라 false
+
+        const copy = { ...user };  // 얕은 복사 : 겉 한 겹만 새로 만들고 안쪽 address 는 같은 객체를 가리킴
+        copy.name = '이서연';
+        copy.address.city = '부산';
+        console.log('user.name = ' + user.name + ' / user.address.city = ' + user.address.city);
+        // 안쪽까지 나누려면 { ...user, address: { ...user.address } } 처럼 한 겹 더 펼침
+
+        const deep = structuredClone(user);
+        deep.address.city = '대구';
+        console.log('user.address.city = ' + user.address.city + ' / deep.address.city = ' + deep.address.city);
+
+        const settings = { volume: 5 };
+        settings.volume = 8;       // const 는 다시 대입하는 것만 막고 속성 변경은 막지 않음
+        console.log('settings.volume = ' + settings.volume);
+        const config = Object.freeze({ theme: 'dark' });
+        config.theme = 'light';    // 에러 없이 무시됨 (strict mode 면 TypeError)
+        console.log('config.theme = ' + config.theme + ' (frozen: ' + Object.isFrozen(config) + ')');
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

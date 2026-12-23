@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>02-1 모든 항목을 빨간색으로</title>
+  </head>
+  <body>
+    <p class="item">항목 1</p>
+    <p class="item">항목 2</p>
+    <p class="item">항목 3</p>
+
+    <script>
+      const items = document.getElementsByClassName('item');
+      for (const item of items) {       // HTMLCollection 에는 forEach 가 없어서 for...of 로 돎
+        item.style.color = 'red';
+      }
+      // 💡 강사님 방법 : querySelectorAll('.item') 은 NodeList 라 forEach 가 되고, 색은 CSS 클래스로 빼서 classList.add('redcolor')
+    </script>
+  </body>
+</html>

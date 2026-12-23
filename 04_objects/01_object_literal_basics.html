@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>객체 01 · 객체 리터럴 기초</title>
+    <script>
+        const product = {
+            name: '무선 마우스',
+            price: 29000,
+            'made in': '중국',        // 공백 · 특수문자가 있는 키는 따옴표로 감싼다
+            stock: 12
+        };
+        const user = {
+            name: '김민준',
+            address: { city: '서울', zip: '04524' }
+        };
+
+        console.log('상품명 : ' + product.name);
+        console.log('원산지 : ' + product['made in']);
+
+        const key = 'price';
+        console.log('가격 : ' + product[key]);   // product.key 라고 쓰면 'key' 라는 이름의 속성을 찾아서 undefined
+
+        product.price = 25000;     // 있는 속성이면 수정
+        product.color = '검정';    // 없는 속성이면 추가
+        console.log('변경 가격 : ' + product.price + ' / 색상 : ' + product.color);
+
+        delete product.stock;
+        console.log('stock 있음? ' + ('stock' in product) + ' / product.stock : ' + product.stock);
+
+        console.log('속성 개수 : ' + Object.keys(product).length);
+
+        console.log('회원 도시 : ' + user.address.city + ' (우편번호 ' + user.address.zip + ')');
+
+        // user.company.name 은 TypeError: Cannot read properties of undefined (reading 'name')
+        console.log('회사명 : ' + (user.company?.name ?? '미등록'));
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>객체 03 · 객체 순회 — 성적표와 가격표</title>
+    <script>
+        const scores = { 국어: 92, 영어: 85, 수학: 78, 과학: 95 };
+        const prices = { 아메리카노: 4500, 카페라떼: 5000, 바닐라라떼: 5500 };
+
+        for (const subject in scores) {
+            console.log(subject + ' : ' + scores[subject] + '점');
+        }
+
+        const subjects = Object.keys(scores);
+        const values = Object.values(scores);
+        const sum = values.reduce((acc, n) => acc + n, 0);
+        console.log('과목 : ' + subjects.join(', '));
+        console.log('합계 ' + sum + ' · 평균 ' + sum / values.length);
+
+        const [bestSubject, bestScore] = Object.entries(scores).reduce((best, cur) => (cur[1] > best[1] ? cur : best));   // cur 는 ['국어', 92] 모양, [1] 이 점수
+        console.log('최고 점수 : ' + bestSubject + ' ' + bestScore + '점');
+
+        const highs = Object.entries(scores).filter(([, score]) => score >= 90).map(([subject]) => subject);
+        console.log('90점 이상 : ' + highs.join(', '));
+
+        const raised = Object.fromEntries(
+            Object.entries(prices).map(([menu, price]) => [menu, Math.round(price * 1.1)])
+        );
+        console.log('인상 가격 : ' + JSON.stringify(raised));
+        console.log('원본 아메리카노 : ' + prices.아메리카노);
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

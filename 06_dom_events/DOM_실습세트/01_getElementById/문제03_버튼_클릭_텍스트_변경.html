@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>01-3 버튼 클릭 시 텍스트 변경</title>
+  </head>
+  <body>
+    <button id="myBtn">눌러보세요</button>
+    <p id="result">기다리는 중...</p>
+
+    <script>
+      const btn = document.getElementById('myBtn');
+      const result = document.getElementById('result');
+      btn.addEventListener('click', () => {
+        result.textContent = '클릭되었습니다!';
+      });
+    </script>
+  </body>
+</html>

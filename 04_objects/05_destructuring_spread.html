@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>객체 05 · 구조 분해 · 전개 · 단축 속성</title>
+    <script>
+        const order = {
+            id: 'A-101',
+            customer: { name: '박도윤', grade: 'VIP' },
+            items: ['키보드', '마우스', '패드'],
+            total: 118000
+        };
+
+        const { id, total } = order;
+        console.log(id + ' / ' + total);
+
+        const { total: amount, coupon = '없음' } = order;   // total: amount 는 total 을 꺼내 amount 라는 변수에 담는다는 뜻
+        console.log('결제 ' + amount + ' · 쿠폰 ' + coupon);
+
+        const { customer: { name, grade } } = order;        // customer 는 길 안내만 하고 변수로는 안 생김
+        console.log(name + ' (' + grade + ')');
+
+        const [first, ...others] = order.items;
+        console.log('첫 상품 : ' + first + ' / 나머지 ' + others.length + '개');
+
+        const { items, ...summary } = order;
+        console.log('요약 속성 : ' + JSON.stringify(Object.keys(summary)));
+
+        function createButton({ text = '확인', color = 'blue', size = 'md' } = {}) {   // 끝의 = {} 가 없으면 createButton() 에서 TypeError
+            return '[' + size + '] ' + text + ' (' + color + ')';
+        }
+        console.log(createButton({ text: '저장', color: 'green' }));
+        console.log(createButton());
+
+        const defaults = { theme: 'light', fontSize: 14, autosave: true };
+        const userOptions = { fontSize: 18 };
+        const options = { ...defaults, ...userOptions };    // 같은 키는 뒤에 펼친 값이 이김
+        console.log('설정 : ' + JSON.stringify(options));
+
+        const memberName = '최하은';
+        const age = 24;
+        const member = { name: memberName, age, ['is' + 'Adult']: age >= 19 };
+        console.log('회원 : ' + JSON.stringify(member));
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

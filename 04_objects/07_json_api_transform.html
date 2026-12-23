@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>객체 07 · JSON 과 API 응답 데이터 변환</title>
+    <script>
+        // 서버에서 받았다고 가정한 응답 (문자열)
+        const responseText = '{"status":"ok","data":{"orders":[' +
+            '{"id":1,"user":{"name":"김철수","address":{"city":"서울"}},"items":[{"name":"키보드","price":59000,"qty":1},{"name":"마우스","price":29000,"qty":2}],"coupon":null},' +
+            '{"id":2,"user":{"name":"이영희"},"items":[{"name":"모니터","price":219000,"qty":1}],"coupon":{"code":"WELCOME","rate":0.1}},' +
+            '{"id":3,"user":{"name":"박민수","address":{"city":"부산"}},"items":[{"name":"USB 케이블","price":5000,"qty":3}]}' +
+            ']}}';
+
+        const res = JSON.parse(responseText);
+        const orders = res.data.orders;
+        console.log('응답 상태 : ' + res.status + ' · 주문 ' + orders.length + '건');
+
+        const cityOf = o => o.user.address?.city ?? '주소 미등록';   // address 가 없으면 ?. 가 undefined 를 주고 ?? 가 기본값으로 바꿈
+        orders.forEach(o => console.log(o.id + '번 ' + o.user.name + ' · ' + cityOf(o)));
+
+        const rows = orders.map(o => {
+            const 수량 = o.items.reduce((s, it) => s + it.qty, 0);
+            const 금액 = o.items.reduce((s, it) => s + it.price * it.qty, 0);
+            const 할인 = Math.round(금액 * (o.coupon?.rate ?? 0));      // coupon 이 null 이어도, 아예 없어도 0
+            return { 주문번호: o.id, 고객: o.user.name, 상품수: 수량 + '개', 금액, 할인, 결제: 금액 - 할인 };
+        });
+        console.table(rows);
+
+        const byCity = orders.reduce((acc, o, i) => {
+            const city = cityOf(o);
+            acc[city] = (acc[city] || 0) + rows[i].결제;   // pandas 의 groupby('도시')['결제'].sum() 과 같은 일
+            return acc;
+        }, {});
+        console.log('도시별 결제 : ' + JSON.stringify(byCity));
+
+        const payload = { count: rows.length, total: rows.reduce((s, r) => s + r.결제, 0) };
+        console.log('전송 데이터 : ' + JSON.stringify(payload));
+
+        const withDate = { at: new Date('2026-12-15T00:00:00Z'), memo: undefined };
+        const copied = JSON.parse(JSON.stringify(withDate));   // JSON 에는 Date 와 undefined 가 없어서 문자열로 바뀌거나 빠짐
+        console.log('JSON 복사 후 at : ' + typeof copied.at + ' / memo 있음? ' + ('memo' in copied));
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

@@ -1,9 +1,9 @@
 # js-basics
 
 > 8. 웹 프론트엔드 › DOM, 자바스크립트 · 2026-12-14
-> 실습 원본: `#1-수업공지` zip 두 개. 12/14 「자바스크립트 이해 및 활용」(기본 문법 9개), 12/15 「JS_콜백함수_실습」(콜백 10개)
+> 실습 원본: `#1-수업공지`. 12/14 「자바스크립트 이해 및 활용」(기본 문법 9개), 12/15 「JS_콜백함수_실습」(콜백 10개), 12/16 「JS_객체실습」(객체 10개)과 배달 앱 과제, 12/17 클로저 수업 코드 2개, 12/21 「DOM_실습세트」(푼 문제만 7개)
 
-- JavaScript 기본 문법과 콜백 함수 실습 정리.
+- JavaScript 기본 문법, 콜백 함수, 객체, DOM 실습 정리.
 - 수업 날짜 순서 대신 JavaScript 이론 순서(값 → 흐름 → 함수 → 객체 → 배열 → DOM → 비동기)로 묶어서 개념별로 복습할 수 있게 한 것이 목표.
 
 ## 폴더 구조
@@ -14,17 +14,17 @@
 |---|---|---|---|---|
 | [01_values](01_values/README.md) | 출력, 변수와 상수, 자료형, 형 변환, 연산자 | 기본 01, 02 | 2 | [4개](01_values/README.md#생각해-본-것) |
 | [02_control_flow](02_control_flow/README.md) | 조건문, 비교와 논리 연산자, 반복문 | 기본 03, 05 | 2 | [4개](02_control_flow/README.md#생각해-본-것) |
-| [03_functions](03_functions/README.md) | 함수 선언과 표현식, 호이스팅, 화살표 함수, 일급 함수, 콜백, 고차 함수 | 기본 06, 07, 콜백 01, 02 | 4 | [8개](03_functions/README.md#생각해-본-것) |
-| [04_objects](04_objects/README.md) | 객체, 점과 대괄호 표기, 메서드와 this, for...in | 기본 08 | 1 | [2개](04_objects/README.md#생각해-본-것) |
+| [03_functions](03_functions/README.md) | 함수 선언과 표현식, 호이스팅, 화살표 함수, 일급 함수, 콜백, 고차 함수, 클로저 | 기본 06, 07, 콜백 01, 02, 12/17 수업 코드 | 6 | [8개](03_functions/README.md#생각해-본-것) |
+| [04_objects](04_objects/README.md) | 객체, 메서드와 this, 순회, 참조와 복사, 구조 분해, JSON, class | 기본 08, 객체 01 ~ 10 | 11 | [22개](04_objects/README.md#생각해-본-것) |
 | [05_arrays](05_arrays/README.md) | 배열 기본, 배열 메서드(forEach, map, filter, reduce, sort, find), 체이닝 | 기본 04, 콜백 03 ~ 07 | 6 | [12개](05_arrays/README.md#생각해-본-것) |
-| [06_dom_events](06_dom_events/README.md) | 요소 찾기, 이벤트 리스너, 이벤트 객체, 이벤트 위임 | 콜백 08 | 1 | [2개](06_dom_events/README.md#생각해-본-것) |
-| [07_async](07_async/README.md) | setTimeout 실행 순서, 에러 우선 콜백, 콜백 지옥, Promise, async/await | 콜백 09 | 1 | [2개](07_async/README.md#생각해-본-것) |
+| [06_dom_events](06_dom_events/README.md) | 요소 찾기, 이벤트 리스너, 이벤트 객체, 이벤트 위임 | 콜백 08, DOM 01, 02 | 8 | [2개](06_dom_events/README.md#생각해-본-것) |
+| [07_async](07_async/README.md) | setTimeout 실행 순서, 에러 우선 콜백, 콜백 지옥, Promise, async/await, Promise.all | 콜백 09, 배달 앱 과제 | 2 | [5개](07_async/README.md#생각해-본-것) |
 | [projects](projects/README.md) | 배운 것을 합친 종합 실습 | 기본 09, 콜백 10 | 2 | [4개](projects/README.md#생각해-본-것) |
 
 ### 아직 실습이 없는 이론
 
-- Map 과 Set, Prototype, Scope, Closure (closure 는 [projects](projects/README.md) 의 debounce 에서 처음 씀)
-- ES6+: Enhanced Object Literal, 구조 분해(Destructuring), Import & Export, `??`, 기본값 매개변수, `?.`
+- Map 과 Set, Scope
+- ES6+: Import & Export
 
 ### 폴더 사이 관계
 
@@ -32,14 +32,14 @@
 
 ## 생각해 본 것
 
-레슨 끝 「생각해 보기」 질문과 내 답은 개념 폴더 README 「생각해 본 것」에 레슨별로 있다 (질문 38개, 괄호는 질문 수).
+레슨 끝 「생각해 보기」 질문과 내 답은 개념 폴더 README 「생각해 본 것」에 레슨별로 있다 (질문 61개, 괄호는 질문 수).
 
-- [01_values](01_values/README.md#생각해-본-것) (4) · [02_control_flow](02_control_flow/README.md#생각해-본-것) (4) · [03_functions](03_functions/README.md#생각해-본-것) (8) · [04_objects](04_objects/README.md#생각해-본-것) (2) · [05_arrays](05_arrays/README.md#생각해-본-것) (12) · [06_dom_events](06_dom_events/README.md#생각해-본-것) (2) · [07_async](07_async/README.md#생각해-본-것) (2) · [projects](projects/README.md#생각해-본-것) (4)
+- [01_values](01_values/README.md#생각해-본-것) (4) · [02_control_flow](02_control_flow/README.md#생각해-본-것) (4) · [03_functions](03_functions/README.md#생각해-본-것) (8) · [04_objects](04_objects/README.md#생각해-본-것) (22) · [05_arrays](05_arrays/README.md#생각해-본-것) (12) · [06_dom_events](06_dom_events/README.md#생각해-본-것) (2) · [07_async](07_async/README.md#생각해-본-것) (5) · [projects](projects/README.md#생각해-본-것) (4)
 
 ## 실행 방법
 
 - 레슨 `.html` 파일을 브라우저로 열고 F12 → Console 탭에서 결과를 본다.
-- [06_dom_events](06_dom_events/README.md) 와 [projects/02_mini_shop_project](projects/02_mini_shop_project.html) 는 화면에서 누르고 입력해서 확인한다.
+- [06_dom_events](06_dom_events/README.md), [03_functions/06_closure_click_counter](03_functions/06_closure_click_counter.html), [04_objects/10_library_project](04_objects/10_library_project.html), [projects/02_mini_shop_project](projects/02_mini_shop_project.html) 는 화면에서 누르고 입력해서 확인한다.
 - 코드를 고친 뒤에는 새로고침(F5)해야 다시 실행된다.
 
 ## 헷갈렸던 개념

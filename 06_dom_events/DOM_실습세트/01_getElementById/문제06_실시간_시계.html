@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>01-6 실시간 시계</title>
+  </head>
+  <body>
+    <h1 id="clock">00:00:00</h1>
+
+    <script>
+      const clock = document.getElementById('clock');
+      function updateTime() {
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2, '0');      // 9 → '09'
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+        clock.textContent = `${hours}:${minutes}:${seconds}`;
+      }
+      updateTime();                     // 없으면 처음 1초 동안 00:00:00 이 보임
+      setInterval(updateTime, 1000);    // 괄호 없이 함수 자체를 넘김
+    </script>
+  </body>
+</html>
